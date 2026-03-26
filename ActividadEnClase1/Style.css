@@ -1,0 +1,165 @@
+/* ===== VARIABLES (opcional si usas fondos dinámicos) ===== */
+:root {
+    --fondo-dia: url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e");
+    --fondo-noche: url("https://images.unsplash.com/photo-1501785888041-af3ef285b470");
+}
+
+/* ===== BODY ===== */
+body {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+    margin: 0;
+    position: relative;
+    overflow-x: hidden;
+
+    background-image: var(--fondo-dia);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    transition: background-image 0.4s ease, background-color 0.3s ease;
+}
+
+/* CAPA DE EFECTO */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background:
+        linear-gradient(135deg, rgba(5, 15, 35, 0.42), rgba(0, 120, 255, 0.14)),
+        radial-gradient(circle at top left, rgba(0, 217, 255, 0.10), transparent 35%),
+        radial-gradient(circle at bottom right, rgba(0, 119, 255, 0.12), transparent 35%);
+    transition: background 0.3s ease;
+}
+
+/* ===== DARK MODE ===== */
+body.dark-mode {
+    background-image: var(--fondo-noche);
+}
+
+body.dark-mode::before {
+    background:
+        linear-gradient(135deg, rgba(2, 6, 18, 0.68), rgba(10, 20, 45, 0.42)),
+        radial-gradient(circle at top left, rgba(72, 61, 139, 0.18), transparent 35%),
+        radial-gradient(circle at bottom right, rgba(0, 0, 0, 0.22), transparent 40%);
+}
+
+/* ===== CONTENEDOR ===== */
+.container {
+    position: relative;
+    z-index: 2;
+
+    width: min(92%, 620px);
+    padding: 42px 36px;
+    border-radius: 28px;
+    text-align: center;
+    overflow: hidden;
+
+    background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.22), rgba(120, 220, 255, 0.14)),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.20), rgba(255, 255, 255, 0.08));
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    border: 1px solid rgba(255, 255, 255, 0.25);
+
+    box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* EFECTOS DECORATIVOS */
+.container::before {
+    content: "";
+    position: absolute;
+    top: -80px;
+    left: -60px;
+    width: 240px;
+    height: 240px;
+    background: radial-gradient(circle, rgba(120, 230, 255, 0.30), transparent 70%);
+    pointer-events: none;
+}
+
+.container::after {
+    content: "";
+    position: absolute;
+    right: -100px;
+    bottom: -100px;
+    width: 260px;
+    height: 260px;
+    background: radial-gradient(circle, rgba(0, 119, 255, 0.20), transparent 70%);
+    pointer-events: none;
+}
+
+/* HOVER */
+.container:hover {
+    transform: translateY(-3px);
+    box-shadow:
+        0 30px 70px rgba(0, 0, 0, 0.30),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* DARK MODE CONTENEDOR */
+body.dark-mode .container {
+    background:
+        linear-gradient(135deg, rgba(15, 23, 42, 0.56), rgba(30, 41, 59, 0.42)),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.04));
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.38),
+        inset 0 1px 0 rgba(255, 255, 255, 0.10);
+}
+
+/* ===== RESULTADO IMC ===== */
+.resultado {
+    margin-top: 20px;
+    padding: 20px;
+    border-radius: 20px;
+    font-weight: bold;
+    backdrop-filter: blur(10px);
+    animation: aparecer 0.5s ease;
+    transition: all 0.3s ease;
+}
+
+/* COLORES IMC */
+.bajo {
+    background: rgba(0, 200, 255, 0.25);
+    color: #e0f7ff;
+    border: 1px solid rgba(0, 200, 255, 0.4);
+}
+
+.normal {
+    background: rgba(0, 255, 150, 0.25);
+    color: #eafff5;
+    border: 1px solid rgba(0, 255, 150, 0.4);
+}
+
+.sobrepeso {
+    background: rgba(255, 200, 0, 0.25);
+    color: #fff8e1;
+    border: 1px solid rgba(255, 200, 0, 0.4);
+}
+
+.obesidad {
+    background: rgba(255, 50, 50, 0.25);
+    color: #ffeaea;
+    border: 1px solid rgba(255, 50, 50, 0.4);
+}
+
+/* ===== ANIMACIÓN ===== */
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
